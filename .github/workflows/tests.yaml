@@ -11,6 +11,7 @@ concurrency:
 
 jobs:
   tests:
+    timeout-minutes: 10
     name: Tests
     runs-on: ubuntu-22.04
     environment:
@@ -71,9 +72,10 @@ jobs:
     needs: tests
     permissions:
       contents: read
-    uses: BehindTheMusicTree/github-workflows/.github/workflows/coverage.yml@18b90bc9c64b9abab0a86e7ea74f65acac93aec1 # v6.6.0
+    uses: BehindTheMusicTree/github-workflows/.github/workflows/coverage.yml@092fa6c34b270f7170f03bef4993bffbaff01afd # v6.7.2
 
   tests-success:
+    timeout-minutes: 10
     name: Tests success
     needs: [tests, coverage]
     if: always()

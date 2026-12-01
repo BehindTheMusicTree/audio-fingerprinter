@@ -28,6 +28,7 @@ env:
 
 jobs:
   build:
+    timeout-minutes: 30
     name: Build and push image
     runs-on: ubuntu-latest
     permissions:
@@ -88,6 +89,7 @@ jobs:
           cache-to: type=gha,mode=max
 
   deploy:
+    timeout-minutes: 20
     name: Deploy (${{ inputs.target }})
     needs: [build]
     permissions:
@@ -95,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger afp deploy
-        uses: BehindTheMusicTree/github-workflows/.github/actions/trigger-coolify-deploy@18b90bc9c64b9abab0a86e7ea74f65acac93aec1 # v6.6.0
+        uses: BehindTheMusicTree/github-workflows/.github/actions/trigger-coolify-deploy@092fa6c34b270f7170f03bef4993bffbaff01afd # v6.7.2
         with:
           app_name: afp
           coolify_environment: ${{ inputs.target }}
