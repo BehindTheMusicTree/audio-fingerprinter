@@ -2,24 +2,31 @@ name: Release
 on:
   push:
     branches: [main]
+  # Recovery when GitHub created no run for a release push: replays that push's validation on the given commit.
+  workflow_dispatch:
+    inputs:
+      release-commit:
+        description: Full SHA of the release commit on main whose push produced no run
+        type: string
+        required: true
 permissions:
   contents: read
 # One run per pushed commit, never cancelled or replaced: release-tag validates only before..after, so a replaced run would leave its bump untagged.
 concurrency:
-  group: release-tag-${{ github.sha }}
+  group: release-tag-${{ inputs.release-commit || github.sha }}
   cancel-in-progress: false
 jobs:
   release:
     permissions:
       contents: write
-    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-tag.yml@092fa6c34b270f7170f03bef4993bffbaff01afd # v6.7.2
+    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-tag.yml@b6b1f3922b06554dceac5fec7e7e5746b9bf7373 # v6.9.0
     with:
       app-id: ${{ vars.RELEASE_APP_ID }}
     secrets:
       release-app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
   release-please:
     needs: release
-    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-please.yml@092fa6c34b270f7170f03bef4993bffbaff01afd # v6.7.2
+    uses: BehindTheMusicTree/github-workflows/.github/workflows/release-please.yml@b6b1f3922b06554dceac5fec7e7e5746b9bf7373 # v6.9.0
     with:
       app-id: ${{ vars.RELEASE_PR_APP_ID }}
       release-policies: .github/release-policy.json
